@@ -1,0 +1,80 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4708 >>
+stream
+BT /F2 20.0 Tf 0.070 0.090 0.120 rg 54.0 748.0 Td (MUHAMMAD ABDURREHMAN) Tj ET
+BT /F2 11.5 Tf 0.550 0.410 0.040 rg 54.0 730.0 Td (Full Stack Python Developer  |  Computer Science Student) Tj ET
+BT /F1 9.5 Tf 0.250 0.290 0.350 rg 54.0 714.0 Td (Email: abdurehmanm379@gmail.com   |   Phone: +92 300 5816738) Tj ET
+BT /F1 9.5 Tf 0.250 0.290 0.350 rg 54.0 701.0 Td (GitHub: github.com/abdurehmanm379-jpg   |   LinkedIn: linkedin.com/in/muhammad-abdurehman-93867144b) Tj ET
+0.680 0.520 0.100 RG 1.60 w 54 691.0 m 558 691.0 l S
+BT /F2 11.0 Tf 0.550 0.410 0.040 rg 54.0 669.0 Td (PROFESSIONAL SUMMARY) Tj ET
+0.850 0.860 0.880 RG 0.80 w 54 664.0 m 558 664.0 l S
+BT /F1 10.0 Tf 0.150 0.180 0.230 rg 54.0 649.0 Td (Motivated Computer Science student and aspiring Full Stack Python Developer focused on building clean,) Tj ET
+BT /F1 10.0 Tf 0.150 0.180 0.230 rg 54.0 635.0 Td (maintainable web applications and practical Python software. Experienced with Flask, HTML5, CSS3,) Tj ET
+BT /F1 10.0 Tf 0.150 0.180 0.230 rg 54.0 621.0 Td (JavaScript, and object-oriented Python design. Seeking an internship or junior developer role to) Tj ET
+BT /F1 10.0 Tf 0.150 0.180 0.230 rg 54.0 607.0 Td (contribute to real-world engineering teams and grow production software skills.) Tj ET
+BT /F2 11.0 Tf 0.550 0.410 0.040 rg 54.0 583.0 Td (TECHNICAL SKILLS) Tj ET
+0.850 0.860 0.880 RG 0.80 w 54 578.0 m 558 578.0 l S
+BT /F2 10.0 Tf 0.090 0.110 0.150 rg 54.0 563.0 Td (Backend & Languages:) Tj ET
+BT /F1 10.0 Tf 0.180 0.220 0.270 rg 175.0 563.0 Td (Python, Flask, Object-Oriented Programming \(OOP\), RESTful Routing, Jinja2) Tj ET
+BT /F2 10.0 Tf 0.090 0.110 0.150 rg 54.0 547.0 Td (Frontend & Web UI:) Tj ET
+BT /F1 10.0 Tf 0.180 0.220 0.270 rg 175.0 547.0 Td (HTML5, CSS3 \(Flexbox, Grid, Responsive Design\), Vanilla JavaScript) Tj ET
+BT /F2 10.0 Tf 0.090 0.110 0.150 rg 54.0 531.0 Td (Tools & Foundations:) Tj ET
+BT /F1 10.0 Tf 0.180 0.220 0.270 rg 175.0 531.0 Td (Git, GitHub, SQL & Database Basics, Data Structures, Debugging & Problem Solving) Tj ET
+BT /F2 11.0 Tf 0.550 0.410 0.040 rg 54.0 505.0 Td (KEY PROJECTS) Tj ET
+0.850 0.860 0.880 RG 0.80 w 54 500.0 m 558 500.0 l S
+BT /F2 10.5 Tf 0.070 0.090 0.120 rg 54.0 485.0 Td (AI Personal Assistant) Tj ET
+BT /F1 9.5 Tf 0.450 0.340 0.050 rg 270.0 485.0 Td ([Python, AI, Flask]) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 471.0 Td (- Designed a Python-based assistant integrated with Flask to answer queries and assist with daily tasks.) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 458.0 Td (- Structured modular request handling and clean web presentation for interactive user workflows.) Tj ET
+BT /F2 10.5 Tf 0.070 0.090 0.120 rg 54.0 438.0 Td (Student Management System) Tj ET
+BT /F1 9.5 Tf 0.450 0.340 0.050 rg 270.0 438.0 Td ([Python, OOP, Data Management]) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 424.0 Td (- Built a Python application to create, update, search, and organize student academic records.) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 411.0 Td (- Applied object-oriented principles and clean input validation for reliable record management.) Tj ET
+BT /F2 10.5 Tf 0.070 0.090 0.120 rg 54.0 391.0 Td (Expense Tracker) Tj ET
+BT /F1 9.5 Tf 0.450 0.340 0.050 rg 270.0 391.0 Td ([Python, Logic & Persistence]) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 377.0 Td (- Developed a daily expense tracking tool to log spending entries and summarize financial activity.) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 364.0 Td (- Focused on clear CLI/application structure, data accuracy, and straightforward usability.) Tj ET
+BT /F2 10.5 Tf 0.070 0.090 0.120 rg 54.0 344.0 Td (Tic Tac Toe Game) Tj ET
+BT /F1 9.5 Tf 0.450 0.340 0.050 rg 270.0 344.0 Td ([Python, Algorithms, Game State]) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 330.0 Td (- Implemented a two-player strategy game featuring turn validation, board rendering, and win/draw checks.) Tj ET
+BT /F1 9.5 Tf 0.180 0.220 0.270 rg 62.0 317.0 Td (- Strengthened core algorithmic thinking and edge-case handling in Python.) Tj ET
+BT /F2 11.0 Tf 0.550 0.410 0.040 rg 54.0 291.0 Td (EDUCATION) Tj ET
+0.850 0.860 0.880 RG 0.80 w 54 286.0 m 558 286.0 l S
+BT /F2 10.5 Tf 0.070 0.090 0.120 rg 54.0 271.0 Td (Bachelor of Science in Computer Science \(In Progress\)) Tj ET
+BT /F1 9.5 Tf 0.200 0.240 0.300 rg 54.0 257.0 Td (Coursework & Focus: Programming Fundamentals, OOP, Web Technologies, Databases, Software Design) Tj ET
+BT /F2 11.0 Tf 0.550 0.410 0.040 rg 54.0 235.0 Td (AVAILABILITY) Tj ET
+0.850 0.860 0.880 RG 0.80 w 54 230.0 m 558 230.0 l S
+BT /F1 10.0 Tf 0.150 0.180 0.230 rg 54.0 215.0 Td (Open to Full Stack Python / Backend / Web Developer Internships and Junior Roles \(Remote or On-Site\).) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5162
+%%EOF
