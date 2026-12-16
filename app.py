@@ -1,7 +1,9 @@
 import json
 import os
 import re
+import smtplib
 from datetime import datetime, timezone
+from email.message import EmailMessage
 
 from flask import Flask, jsonify, render_template, request
 
@@ -9,6 +11,39 @@ app = Flask(__name__, static_folder="static", static_url_path="/static")
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+DEFAULT_RECIPIENT_EMAIL = "abdurehmanm379@gmail.com"
+
+
+def send_contact_email(entry: dict) -> bool:
+    """Send contact form submission via SMTP when credentials are configured."""
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_PASS", "").strip()
+    if not smtp_user or not smtp_pass:
+        return False
+
+    smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com").strip()
+    smtp_port = int(os.environ.get("SMTP_PORT", "587"))
+    recipient = os.environ.get("CONTACT_TO_EMAIL", DEFAULT_RECIPIENT_EMAIL).strip()
+
+    msg = EmailMessage()
+    msg["Subject"] = f"[Portfolio Contact] {entry['subject']}"
+    msg["From"] = smtp_user
+    msg["To"] = recipient
+    msg["Reply-To"] = entry["email"]
+    msg.set_content(
+        f"New message from your portfolio contact form:\n\n"
+        f"Name: {entry['name']}\n"
+        f"Email: {entry['email']}\n"
+        f"Subject: {entry['subject']}\n"
+        f"Sent At (UTC): {entry['timestamp']}\n\n"
+        f"Message:\n{entry['message']}\n"
+    )
+
+    with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        server.send_message(msg)
+    return True
 
 
 @app.route("/")
@@ -48,8 +83,16 @@ def contact():
         # Still acknowledge receipt if filesystem is read-only (e.g. serverless deploy)
         pass
 
+    email_sent = False
+    try:
+        email_sent = send_contact_email(entry)
+    except Exception:
+        email_sent = False
+
     return jsonify({
         "ok": True,
+        "email_sent": email_sent,
+        "recipient": DEFAULT_RECIPIENT_EMAIL,
         "message": f"Thank you, {name}! Your message has been received. I'll get back to you soon."
     })
 

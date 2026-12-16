@@ -171,26 +171,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ------------------------------------------------------------------
-    // Scroll Reveal Animations
+    // Bidirectional Scroll Reveal & Nav-Click Animations
     // ------------------------------------------------------------------
     const revealItems = document.querySelectorAll(".reveal");
+
+    function isElementInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return rect.top < window.innerHeight - 16 && rect.bottom > 16;
+    }
+
+    function replaySectionReveal(section, goingUp = false) {
+        if (!section) return;
+        const items = Array.from(section.querySelectorAll(".reveal")).filter(
+            (el) => !el.classList.contains("hidden")
+        );
+        if (!items.length) return;
+
+        items.forEach((el) => {
+            el.classList.add("reveal-instant");
+            el.classList.remove("is-visible");
+            el.classList.toggle("reveal-above", goingUp);
+            void el.offsetHeight;
+            el.classList.remove("reveal-instant");
+        });
+
+        setTimeout(() => {
+            items.forEach((el) => {
+                if (isElementInViewport(el)) {
+                    el.classList.add("is-visible");
+                    el.classList.remove("reveal-above");
+                }
+            });
+        }, 90);
+    }
+
     if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
-            (entries, obs) => {
+            (entries) => {
                 entries.forEach((entry) => {
+                    if (entry.target.classList.contains("hidden")) return;
+
                     if (entry.isIntersecting) {
                         entry.target.classList.add("is-visible");
-                        obs.unobserve(entry.target);
+                        entry.target.classList.remove("reveal-above");
+                    } else {
+                        entry.target.classList.remove("is-visible");
+                        if (entry.boundingClientRect.top < 0) {
+                            entry.target.classList.add("reveal-above");
+                        } else {
+                            entry.target.classList.remove("reveal-above");
+                        }
                     }
                 });
             },
-            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+            { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
         );
 
         revealItems.forEach((el) => observer.observe(el));
     } else {
         revealItems.forEach((el) => el.classList.add("is-visible"));
     }
+
+    if (backToTop) {
+        backToTop.addEventListener("click", () => {
+            const homeSection = document.getElementById("home");
+            replaySectionReveal(homeSection, true);
+        });
+    }
+
+    // Trigger clean entrance animation whenever a section link is clicked
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", () => {
+            const targetId = anchor.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            const targetSection = document.querySelector(targetId);
+            if (!targetSection) return;
+
+            const currentY = window.scrollY || window.pageYOffset;
+            const targetTop = targetSection.getBoundingClientRect().top + currentY;
+            const goingUp = targetTop < currentY - 10;
+            replaySectionReveal(targetSection, goingUp);
+        });
+    });
 
     // ------------------------------------------------------------------
     // Project Category Filtering
@@ -297,11 +359,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ------------------------------------------------------------------
-    // Contact Form Submission (/api/contact)
+    // Contact Form Submission (/api/contact + FormSubmit -> Gmail)
     // ------------------------------------------------------------------
+    const CONTACT_RECIPIENT = "abdurehmanm379@gmail.com";
+    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_RECIPIENT}`;
     const contactForm = document.getElementById("contact-form");
     const formFeedback = document.getElementById("form-feedback");
     const submitBtn = document.getElementById("contact-submit");
+    const submitBtnLabel = submitBtn ? submitBtn.querySelector("span") : null;
 
     function setFeedback(type, text) {
         if (!formFeedback) return;
@@ -331,27 +396,72 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (submitBtn) submitBtn.disabled = true;
+            if (submitBtnLabel) submitBtnLabel.textContent = "Sending...";
             setFeedback("", "");
 
             try {
-                const res = await fetch("/api/contact", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name, email, subject, message })
-                });
-                const payload = await res.json();
+                let backendPayload = null;
+                try {
+                    const backendRes = await fetch("/api/contact", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name, email, subject, message })
+                    });
+                    backendPayload = await backendRes.json();
+                    if (backendRes.status === 400 && !backendPayload.ok) {
+                        setFeedback("error", backendPayload.error || "Please check your form details.");
+                        return;
+                    }
+                } catch (backendErr) {
+                    // Continue to FormSubmit delivery even if backend endpoint is unavailable
+                }
 
-                if (!res.ok || !payload.ok) {
-                    setFeedback("error", payload.error || "Unable to send message right now.");
-                } else {
-                    setFeedback("success", payload.message || "Message sent successfully!");
+                if (backendPayload && backendPayload.email_sent === true) {
+                    setFeedback("success", backendPayload.message || `Thank you, ${name}! Your message has been sent.`);
                     contactForm.reset();
                     showToast("Message sent successfully!");
+                    return;
+                }
+
+                const mailRes = await fetch(FORMSUBMIT_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        subject: subject || "Portfolio Inquiry",
+                        message,
+                        _subject: subject ? `Portfolio: ${subject}` : `New Portfolio Message from ${name}`,
+                        _replyto: email,
+                        _template: "table",
+                        _captcha: "false"
+                    })
+                });
+
+                const mailPayload = await mailRes.json();
+                const isSuccess = mailRes.ok && (mailPayload.success === true || mailPayload.success === "true");
+
+                if (isSuccess) {
+                    setFeedback(
+                        "success",
+                        `Thank you, ${name}! Your message has been sent directly to my email.`
+                    );
+                    contactForm.reset();
+                    showToast("Message sent successfully!");
+                } else {
+                    setFeedback(
+                        "error",
+                        mailPayload.message || `Unable to deliver right now. Please email ${CONTACT_RECIPIENT} directly.`
+                    );
                 }
             } catch (err) {
-                setFeedback("error", "Network error. Please email abdurehmanm379@gmail.com directly.");
+                setFeedback("error", `Network error. Please email ${CONTACT_RECIPIENT} directly.`);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
+                if (submitBtnLabel) submitBtnLabel.textContent = "Send Message";
             }
         });
     }
